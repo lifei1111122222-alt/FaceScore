@@ -594,13 +594,14 @@ class MeanConstrainedScoreField(nn.Module):
     """Share descriptor features while predicting score location and shape separately."""
 
     def __init__(self, feature_dim, bins, correction="force", dropout=0.12, direct_scale=0.35,
-                 enforce_mean=True):
+                 enforce_mean=True, prior_strength=1.0):
         super().__init__()
         if correction not in {"none", "residual", "force"} or bins < 3:
             raise ValueError("Unsupported score bins or correction")
         self.correction = correction
         self.direct_scale = direct_scale
         self.enforce_mean = enforce_mean
+        self.prior_strength = prior_strength
         first, second = (86, 46) if correction == "none" else (85, 45)
         self.trunk = nn.Sequential(
             nn.LayerNorm(feature_dim), nn.Linear(feature_dim, first), nn.GELU(), nn.Dropout(dropout),
@@ -645,7 +646,7 @@ class MeanConstrainedScoreField(nn.Module):
             normalized = F.dropout(normalized, p=0.05, training=True)
         latent = self.trunk(normalized)
         location = (self.location_head(latent).flatten() + self.offset).sigmoid()
-        logits = self.log_prior + self.direct_scale * self.energy_head(latent)
+        logits = self.prior_strength * self.log_prior + self.direct_scale * self.energy_head(latent)
         if apply_shape and self.correction != "none":
             shape = self.shape_head(latent)
             if self.correction == "force":
@@ -660,14 +661,44 @@ class MeanConstrainedScoreField(nn.Module):
         return logp, location
 
 
+def bounded_ordinal_transport(probabilities, drives, budget):
+    """Apply signed interior triplet moves on an equally spaced score grid."""
+    if probabilities.ndim != 2 or probabilities.shape[1] < 3 or drives.shape != probabilities[:, 1:-1].shape:
+        raise ValueError("Expected one drive per interior score bin")
+    if not math.isfinite(budget) or budget < 0:
+        raise ValueError("The total triplet budget must be finite and nonnegative")
+    drives = drives.clamp(-1, 1)
+    outward = probabilities[:, 1:-1] / 2
+    inward = torch.minimum(probabilities[:, :-2], probabilities[:, 2:])
+    proposed = drives * torch.where(drives >= 0, outward, inward)
+    spreading = proposed.clamp_min(0)
+    concentrating = (-proposed).clamp_min(0)
+
+    # Overlapping triplets share each bin's available probability.
+    demand = (2 * F.pad(spreading, (1, 1))
+              + F.pad(concentrating, (0, 2)) + F.pad(concentrating, (2, 0)))
+    limits = torch.finfo(probabilities.dtype)
+    donor_scale = ((1 - 4 * limits.eps) * probabilities / demand.clamp_min(limits.tiny)).clamp_max(1)
+    local_scale = torch.where(proposed >= 0, donor_scale[:, 1:-1],
+                              torch.minimum(donor_scale[:, :-2], donor_scale[:, 2:]))
+    delta = proposed * local_scale
+    amount = delta.abs().sum(dim=1, keepdim=True)
+    delta = delta * (budget / amount.clamp_min(limits.tiny)).clamp_max(1)
+    result = probabilities + F.pad(delta, (0, 2)) - 2 * F.pad(delta, (1, 1)) + F.pad(delta, (2, 0))
+    return result, delta
+
+
 class ScoreFieldRefinement(nn.Module):
     """Refine a trained MLP's distribution without moving its expected score."""
 
-    def __init__(self, base, refinement="force"):
+    def __init__(self, base, refinement="force", modes=4, transport_budget=0.01):
         super().__init__()
-        if base.correction != "none" or refinement not in {"force", "calibration", "basis", "low_rank"}:
+        if base.correction != "none" or refinement not in {"force", "calibration", "basis", "low_rank", "transport"}:
             raise ValueError("Score-field refinement requires an unstructured base head")
+        if modes < 1:
+            raise ValueError("At least one refinement mode is required")
         self.refinement = refinement
+        self.transport_budget = transport_budget
         self.trunk = copy.deepcopy(base.trunk).requires_grad_(False).eval()
         output = base.energy_head
         bins = output.out_features
@@ -676,7 +707,7 @@ class ScoreFieldRefinement(nn.Module):
             self.energy_head.weight.copy_(output.weight[:-1] - output.weight[-1])
             self.energy_head.bias.copy_(output.bias[:-1] - output.bias[-1])
         self.energy_head.requires_grad_(False)
-        outputs = min(4, bins - 2) if refinement in {"basis", "low_rank"} else 2
+        outputs = min(modes, bins - 2) if refinement in {"basis", "low_rank", "transport"} else 2
         self.gates = nn.Linear(bins + 2, outputs, device=output.weight.device)
         nn.init.zeros_(self.gates.weight)
         nn.init.zeros_(self.gates.bias)
@@ -691,11 +722,15 @@ class ScoreFieldRefinement(nn.Module):
         basis = torch.cos(torch.pi * (interval[:, None] + 0.5) * modes / (bins - 1))
         basis = F.normalize(basis, dim=0)
         self.register_buffer("low_pass", basis @ basis.T)
-        if refinement == "basis":
+        if refinement in {"basis", "transport"}:
             frequencies = torch.arange(1, outputs + 1, device=interval.device, dtype=torch.float32)
             basis = torch.cos(torch.pi * (interval[:, None] + 0.5) * frequencies / (bins - 1))
-            cumulative = F.pad(F.normalize(basis, dim=0).cumsum(dim=0), (0, 0, 1, 0))
-            self.register_buffer("shape_potential", F.normalize(cumulative - cumulative.mean(dim=0), dim=0))
+            force = F.normalize(basis, dim=0)
+            if refinement == "transport":
+                self.register_buffer("transport_curvature", F.normalize(force.diff(dim=0), dim=0))
+            else:
+                cumulative = F.pad(force.cumsum(dim=0), (0, 0, 1, 0))
+                self.register_buffer("shape_potential", F.normalize(cumulative - cumulative.mean(dim=0), dim=0))
         elif refinement == "low_rank":
             self.residual_map = nn.Linear(outputs, bins, bias=False, device=output.weight.device)
 
@@ -710,13 +745,19 @@ class ScoreFieldRefinement(nn.Module):
         logits = (logits + self.prior_logit_weight * self.log_prior) / self.output_temperature
         return logits.log_softmax(dim=1)
 
-    def refine_log_probs(self, base):
+    def refine_log_probs(self, base, target_location=None):
         probabilities = base.exp()
         location = probabilities @ self.levels
         spread = (probabilities * (self.levels - location[:, None]).square()).sum(dim=1).sqrt()
         inputs = torch.cat((2 * (probabilities - self.log_prior.exp()),
                             (location - 0.5)[:, None], (4 * spread - 1)[:, None]), dim=1)
         weights = 0.85 * self.gates(inputs).tanh()
+        if self.refinement == "transport":
+            if target_location is not None:
+                raise ValueError("Bounded transport preserves the base expectation")
+            drives = -(weights @ self.transport_curvature.T).tanh()
+            transported, _ = bounded_ordinal_transport(probabilities, drives, self.transport_budget)
+            return transported.clamp_min(torch.finfo(transported.dtype).tiny).log(), location
         if self.refinement == "basis":
             logits = base - 2.0 * weights @ self.shape_potential.T
         elif self.refinement == "low_rank":
@@ -730,10 +771,114 @@ class ScoreFieldRefinement(nn.Module):
             logits = base + F.pad(correction.cumsum(dim=1), (1, 0))
         else:
             logits = base + weights[:, :1] * base + weights[:, 1:] * (self.log_prior - base)
-        return score_mean_projection(logits, location), location
+        expected_score = location if target_location is None else target_location.float().reshape_as(location).clamp(1e-4, 1 - 1e-4)
+        return score_mean_projection(logits, expected_score), expected_score
 
     def forward(self, features):
         return self.refine_log_probs(self.base_distribution(features))
+
+
+def reversible_score_dynamics(probabilities, energy_difference, time=1.0):
+    """Evolve a score distribution along adjacent bins by CTMC uniformization."""
+    if not 0 <= time <= 1:
+        raise ValueError("This short-time expansion requires time between zero and one")
+    right = torch.sigmoid(-energy_difference)
+    left = torch.sigmoid(energy_difference)
+    # Every exit rate is at most two, so I + Q/2 is a stochastic matrix.
+    weight = math.exp(-2 * time)
+    weight_sum = weight
+    state = probabilities
+    evolved = weight * state
+    for step in range(1, 17):
+        flow = (state[..., :-1] * right - state[..., 1:] * left) / 2
+        state = state + F.pad(flow, (1, 0)) - F.pad(flow, (0, 1))
+        weight *= 2 * time / step
+        weight_sum += weight
+        evolved = evolved + weight * state
+    return evolved / weight_sum
+
+
+class ReversibleScoreHead(nn.Module):
+    """Experimental shared-lattice head with matched static and dynamical controls."""
+
+    def __init__(self, feature_dim, bins=10, variant="finite"):
+        super().__init__()
+        if variant not in {"direct", "residual", "diffusion", "finite", "equilibrium"}:
+            raise ValueError(f"Unknown score dynamics variant: {variant}")
+        self.variant = variant
+        width = 46 if variant in {"residual", "finite"} else 50
+        self.trunk = nn.Sequential(
+            nn.LayerNorm(feature_dim), nn.Linear(feature_dim, 86), nn.GELU(), nn.Dropout(0.1),
+            nn.Linear(86, width), nn.GELU(), nn.Dropout(0.1),
+        )
+        output_size = bins - 1 if variant == "equilibrium" else bins
+        self.initial = nn.Linear(width, output_size)
+        self.field = nn.Linear(width, bins - 1) if variant in {"residual", "finite"} else None
+        if self.field is not None:
+            nn.init.zeros_(self.field.weight)
+            nn.init.zeros_(self.field.bias)
+
+    def forward(self, features):
+        representation = self.trunk(features)
+        logits = self.initial(representation)
+        if self.variant == "equilibrium":
+            return (-F.pad(logits.cumsum(-1), (1, 0))).softmax(-1)
+        if self.variant == "direct":
+            return logits.softmax(-1)
+        if self.variant == "diffusion":
+            return reversible_score_dynamics(logits.softmax(-1), torch.zeros_like(logits[..., :-1]))
+        energy_difference = 2 * self.field(representation).tanh()
+        if self.variant == "residual":
+            return (logits - F.pad(energy_difference.cumsum(-1), (1, 0))).softmax(-1)
+        return reversible_score_dynamics(logits.softmax(-1), energy_difference)
+
+
+class SharedRaterDistribution(nn.Module):
+    """Conditional rating distributions with a prescribed uniform-rater marginal."""
+
+    def __init__(self, feature_dim, raters, bins=5, rank=0):
+        super().__init__()
+        self.style = nn.Parameter(torch.zeros(raters, bins))
+        self.style_by_score = nn.Parameter(torch.zeros(raters, 2, bins))
+        self.register_buffer("levels", torch.linspace(-1, 1, bins))
+        if rank:
+            self.descriptor = nn.Linear(feature_dim, rank, bias=False)
+            self.rater_factors = nn.Parameter(0.1 * torch.randn(raters, rank, 2))
+        else:
+            self.descriptor = None
+
+    def forward(self, features, marginal):
+        mean = marginal @ self.levels
+        spread = marginal @ self.levels.square() - mean.square()
+        moments = torch.stack((mean, 2 * spread - 0.5), dim=-1)
+        effects = self.style + torch.einsum("bi,rik->brk", moments, self.style_by_score)
+        if self.descriptor is not None:
+            visual = self.descriptor(features).tanh()
+            basis = torch.stack((self.levels, self.levels.square()), dim=0)
+            effects = effects + torch.einsum("bd,rdi,ik->brk", visual, self.rater_factors, basis)
+        kernel = torch.exp(1.5 * (effects / 1.5).tanh())
+        return self._match_marginal(kernel, marginal)
+
+    @staticmethod
+    def _match_marginal(kernel, marginal):
+        target = marginal.unsqueeze(1)
+        probabilities = kernel * target
+        for _ in range(10):
+            probabilities = probabilities / probabilities.sum(-1, keepdim=True)
+            probabilities = probabilities * (target / probabilities.mean(1, keepdim=True))
+
+        # Round the transport plan to the requested marginals. Both deficits
+        # are nonnegative after clipping excess probability mass.
+        dtype = probabilities.dtype
+        probabilities = probabilities.double()
+        target = target.double()
+        target = target / target.sum(-1, keepdim=True)
+        probabilities = probabilities / probabilities.sum(-1, keepdim=True).clamp_min(1.0)
+        probabilities = probabilities * (target / probabilities.mean(1, keepdim=True)).clamp_max(1.0)
+        row_deficit = (1.0 - probabilities.sum(-1, keepdim=True)).clamp_min(0.0)
+        col_deficit = (target - probabilities.mean(1, keepdim=True)).clamp_min(0.0)
+        correction = row_deficit * col_deficit / row_deficit.mean(1, keepdim=True).clamp_min(1e-12)
+        return (probabilities + correction).to(dtype)
 
 
 class SparseLandauScoreFieldAblation(SparseLandauScoreField):

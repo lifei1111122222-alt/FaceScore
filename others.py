@@ -125,13 +125,15 @@ class HARNHead(nn.Module):
     features, so the same controlled feature protocol can be used for every
     dataset in this manuscript.
     """
-    def __init__(self, feature_dim, n_bins=10, token_count=49, token_dim=64, num_heads=8):
+    def __init__(self, feature_dim, n_bins=10, token_count=49, token_dim=64, num_heads=8,
+                 spatial_tokens=False):
         super().__init__()
         self.feature_dim = int(feature_dim)
         self.n_bins = int(n_bins)
         self.token_count = int(token_count)
         self.token_dim = int(token_dim)
-        self.tokenizer = nn.Linear(self.feature_dim, self.token_count * self.token_dim)
+        self.tokenizer = nn.Linear(self.feature_dim, self.token_dim if spatial_tokens
+                                   else self.token_count * self.token_dim)
         self.position = nn.Parameter(torch.zeros(1, self.token_count, self.token_dim))
         self.norm1 = nn.LayerNorm(self.token_dim)
         self.attn = nn.MultiheadAttention(self.token_dim, int(num_heads), batch_first=True, dropout=0.0)
@@ -167,6 +169,105 @@ class HARNHead(nn.Module):
         probs[:, 0] += cdf_lower[:, 0]
         probs[:, -1] += 1.0 - cdf_upper[:, -1]
         return probs.clamp_min(1e-8) / probs.sum(dim=1, keepdim=True).clamp_min(1e-8)
+
+
+class RankInfoHead(nn.Module):
+    """Rank-Info-Net's rank branch, LDL branch and adaptive mixing on frozen features."""
+
+    def __init__(self, feature_dim, bins):
+        super().__init__()
+        self.bins = bins
+        self.subdivisions = 8
+        width = bins * self.subdivisions
+        self.classifier = nn.Linear(feature_dim, width)
+        self.ranker = nn.Sequential(nn.Linear(feature_dim, 128), nn.GELU(), nn.Dropout(.1),
+                                    nn.Linear(128, width))
+        self.weight = nn.Sequential(nn.Linear(feature_dim, 128), nn.GELU(), nn.Dropout(.1),
+                                    nn.Linear(128, width), nn.Sigmoid())
+        self.register_buffer("axis", torch.linspace(1, bins, width))
+
+    def probabilities(self, logits):
+        return logits.softmax(1).unflatten(1, (self.bins, self.subdivisions)).sum(2)
+
+    def forward(self, features, target=None):
+        classifier = self.classifier(features)
+        rank = self.ranker(features)
+        mix = self.weight(features)
+        logits = mix * classifier + (1 - mix) * rank
+        if target is None:
+            return self.probabilities(logits)
+
+        levels = torch.arange(1, self.bins + 1, device=features.device, dtype=features.dtype)
+        mean = target @ levels
+        distance = (self.axis - mean[:, None]).abs()
+        ordered_bins = distance[:, :, None] + .001 < distance[:, None, :]
+        near_mean = distance <= 1.5
+        pairs = ordered_bins & near_mean[:, :, None] & near_mean[:, None, :]
+        within = F.softplus(rank[:, None, :] - rank[:, :, None])
+        within = (within * pairs).sum() / pairs.sum().clamp_min(1)
+        rank_score = rank.softmax(1) @ self.axis
+        ordered_images = mean[:, None] > mean[None, :] + 1.e-6
+        between = F.softplus(rank_score[None, :] - rank_score[:, None])
+        between = (between * ordered_images).sum() / ordered_images.sum().clamp_min(1)
+        return (within + between + F.smooth_l1_loss(logits.softmax(1) @ self.axis, mean)
+                + (self.probabilities(classifier) - target).norm(dim=1).mean())
+
+
+class CLOCHead(nn.Module):
+    """Train the ordinal contrastive head on frozen image descriptors."""
+
+    def __init__(self, feature_dim, bins):
+        super().__init__()
+        self.embedding = nn.Sequential(nn.Dropout(.1), nn.Linear(feature_dim, 96), nn.GELU(),
+                                       nn.Linear(96, 64))
+        self.classifier = nn.Linear(64, bins)
+        self.margins = nn.Parameter(torch.empty(bins - 1).uniform_(.5, 1.))
+
+    def forward(self, features, target=None):
+        vectors = F.normalize(self.embedding(features), dim=1)
+        logits = self.classifier(vectors)
+        if target is None:
+            return logits.softmax(1)
+        # Rounding the panel mean supplies CLOC's discrete order label. The histogram
+        # remains the classifier's supervision for predicting unseen individual votes.
+        axis = torch.arange(target.shape[1], device=target.device, dtype=target.dtype)
+        rank = (target @ axis).round().long()
+        same = rank[:, None] == rank[None, :]
+        positive = same & ~torch.eye(len(rank), dtype=torch.bool, device=rank.device)
+        cumulative = F.pad(F.softplus(self.margins).cumsum(0), (1, 0))
+        distance = (cumulative[rank, None] - cumulative[None, rank]).abs()
+        cosine = vectors @ vectors.T
+        triplets = positive[:, :, None] & ~same[:, None, :]
+        violations = F.relu((cosine + distance)[:, None, :] - cosine[:, :, None])
+        contrastive = (violations * triplets).sum() / triplets.sum().clamp_min(1)
+        return -(target * logits.log_softmax(1)).sum(1).mean() + contrastive
+
+
+class ConOrdEmbedding(nn.Module):
+    """ConOrd affinity/disparity objective with a trainable center for each rank."""
+
+    def __init__(self, feature_dim, bins):
+        super().__init__()
+        self.encoder = nn.Sequential(nn.Dropout(.12), nn.Linear(feature_dim, 128), nn.GELU(),
+                                     nn.Linear(128, 64))
+        self.centers = nn.Parameter(torch.randn(bins, 64) * .02)
+
+    def forward(self, features):
+        return F.normalize(self.encoder(features), dim=1)
+
+    def objective(self, features, rank):
+        vectors = self(torch.cat((features, features)))
+        rank = rank.repeat(2)
+        gaps = (rank[:, None] - rank[None, :]).float().square()
+        similarity = -torch.cdist(vectors, vectors).square() / .1
+        nonself = ~torch.eye(len(rank), dtype=torch.bool, device=rank.device)
+        affinity = (similarity - (gaps + .01).log()).masked_fill(~nonself, -torch.inf)
+        disparity = (similarity + gaps.clamp_min(1.e-9).log()).masked_fill(~nonself, -torch.inf)
+        normalizer = (affinity.logsumexp(1) - disparity.logsumexp(1))
+        center = (vectors - self.centers[rank]).norm(dim=1).mean()
+        return -normalizer.mean() + center
+
+
 class DualLDLNetwork(nn.Module):
     """MobileNetV2 and the released dual-label distribution objective."""
 
@@ -392,8 +493,8 @@ class DistributionLoss(nn.Module):
         if prior is None:
             prior=torch.full((10,),0.1,dtype=torch.float32)
         prior=torch.as_tensor(prior,dtype=torch.float32)
-        if prior.shape!=(10,) or (prior<0).any() or prior.sum()<=0:
-            raise ValueError("prior必须是非负的10维概率向量")
+        if prior.ndim!=1 or prior.numel()<3 or not torch.isfinite(prior).all() or (prior<0).any() or prior.sum()<=0:
+            raise ValueError("prior必须是至少包含三档的非负有限概率向量")
         self.alpha=float(alpha)
         self.dm_weight=float(dm_weight if nll_weight is None else nll_weight)
         self.emd_weight=float(emd_weight)
@@ -428,7 +529,10 @@ class DistributionLoss(nn.Module):
         if self.field_smooth_weight<0:
             raise ValueError("field_smooth_weight必须非负")
         self.register_buffer("prior",prior/prior.sum())
-        self.register_buffer("bins",torch.arange(1,11,dtype=torch.float32).view(1,10))
+        # Keep the mean and ranking penalties in their original 1-to-10 units.
+        self.register_buffer("bins",torch.linspace(1,10,prior.numel(),dtype=torch.float32).unsqueeze(0))
+        self.tail_start=math.ceil((7.5-1.0)*(prior.numel()-1)/9.0)
+        self.log_bin_count=math.log(prior.numel())
     def _rank(self,pred_mean,true_mean,counts,reliability=None):
         valid = counts.float() >= 2 if self.rank_count_aware else torch.ones_like(counts, dtype=torch.bool)
         if int(valid.sum())<2:
@@ -459,7 +563,7 @@ class DistributionLoss(nn.Module):
             dm_nll=dm_nll/counts.clamp_min(1.0)
         probs=logp.float().exp().clamp_min(1e-8)
         probs=probs/probs.sum(dim=1,keepdim=True).clamp_min(1e-8)
-        prior_batch=self.prior.to(device=target.device,dtype=target.dtype).view(1,10)
+        prior_batch=self.prior.to(device=target.device,dtype=target.dtype).unsqueeze(0)
         calibration_target=observed_target
         if self.target_smoothing>0:
             calibration_target=(observed_target*counts[:,None]+self.target_smoothing*prior_batch)/(counts[:,None]+self.target_smoothing)
@@ -470,14 +574,14 @@ class DistributionLoss(nn.Module):
         true_mean=(observed_target*self.bins).sum(dim=1)
         mean_loss=F.smooth_l1_loss(pred_mean,true_mean,beta=1.0,reduction='none')/9.0
         cross_entropy=-(calibration_target*logp.float()).sum(dim=1)
-        target_tail=observed_target[:,7:].sum(dim=1)
-        predicted_tail=probs[:,7:].sum(dim=1)
+        target_tail=observed_target[:,self.tail_start:].sum(dim=1)
+        predicted_tail=probs[:,self.tail_start:].sum(dim=1)
         tail_relevance=torch.sigmoid((observed_mean-6.75)/0.65)*(counts/(counts+1.0)).sqrt()
         tail_confidence=(counts/(counts+self.target_smoothing).clamp_min(1e-8)).sqrt()
         tail_loss=F.relu(target_tail-predicted_tail-self.tail_margin).square()*tail_relevance*tail_confidence
         predicted_entropy=-(probs*probs.clamp_min(1e-8).log()).sum(dim=1)
         target_entropy=-(calibration_target*calibration_target.clamp_min(1e-8).log()).sum(dim=1)
-        entropy_loss=((predicted_entropy-target_entropy.detach())/2.3025851).square()*tail_confidence
+        entropy_loss=((predicted_entropy-target_entropy.detach())/self.log_bin_count).square()*tail_confidence
         reliability=counts.pow(self.count_weight_power).clamp(0.8,self.count_weight_max)
         rank_reliability=counts.pow(self.rank_weight_power).clamp(0.8,self.count_weight_max) if self.rank_count_aware else None
         rank=self._rank(pred_mean,observed_mean,counts,rank_reliability)
@@ -503,7 +607,7 @@ class DistributionLoss(nn.Module):
         outputs=output if isinstance(output,(tuple,list)) else (output,)
         concentrations=concentration if isinstance(concentration,(tuple,list)) else (concentration,)
         if len(outputs) not in (1,2):
-            raise ValueError("输出必须是一个或两个[B,10]张量")
+            raise ValueError("输出必须是一个或两个评分分布张量")
         if concentration is None:
             raise ValueError("ECDT训练必须传入模型返回的Dirichlet浓度参数")
         if len(concentrations)!=len(outputs):

@@ -28,7 +28,7 @@ ENCODER = "vit_base_patch14_reg1_tipsv2.webli"
 METHODS = ("SLSF", "NIMA", "LDL", "CORAL", "OLDL", "Dual-LDL", "CDL", "H-ARN")
 COUNTS = (1, 2, 3, 5, 10, 60)
 METRICS = ("emd", "mae", "nll", "spearman", "pearson", "threshold_ece")
-def read_scut_ratings(path):
+def read_scut_ratings(path, *, keep_rater_ids=False):
     ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
     votes = {}
     with zipfile.ZipFile(path) as book:
@@ -53,6 +53,8 @@ def read_scut_ratings(path):
                 row.clear()
     if len(votes) != 5500 or any(len(records) != 60 for records in votes.values()):
         raise ValueError("Expected 5500 photographs with 60 distinct raters apiece")
+    if keep_rater_ids:
+        return votes
     return {name: np.asarray([rating for _, rating in sorted(records.items())]) for name, records in votes.items()}
 def split_photo_names(fold, pool):
     path = SCUT_ROOT / "train_test_files" / "5_folders_cross_validations_files" / f"cross_validation_{fold}"
@@ -288,6 +290,25 @@ def anchored_score_objective(logp, location, targets, counts, prior, levels, ran
     return (reliability * point).sum() / reliability.sum() + rank_weight * ranking
 
 
+def mix_ordinal_batch(features, targets, counts, teacher, levels, strength, generator):
+    """Interpolate descriptors and supervision between nearby observed scores."""
+    if len(targets) < 2:
+        return features, targets, counts, teacher
+    order = (targets @ levels).argsort(stable=True)
+    positions = order.argsort()
+    offsets = torch.randint(-8, 9, (len(targets),), device=targets.device, generator=generator)
+    partner = order[(positions + offsets).clamp(0, len(targets) - 1)]
+    draws = torch.rand((len(targets), 2), device=targets.device, generator=generator)
+    weight = strength * draws[:, 0] * (draws[:, 1] < 0.75)
+    mixed_teacher = None if teacher is None else torch.lerp(teacher, teacher[partner], weight[:, None])
+    return (
+        torch.lerp(features, features[partner], weight[:, None]),
+        torch.lerp(targets, targets[partner], weight[:, None]),
+        torch.lerp(counts, counts[partner], weight),
+        mixed_teacher,
+    )
+
+
 def fit_shared_score_head(train_x, train_y, train_counts, val_x, val_y,
                           *, seed, correction, direct_scale=1.0, lr=0.001,
                           weight_decay=0.05, dropout=0.10, objective_name="proper",
@@ -296,17 +317,25 @@ def fit_shared_score_head(train_x, train_y, train_counts, val_x, val_y,
                           epochs=60, patience=10, incumbent_recipe=False, teacher=None,
                           teacher_weight=0.0, location_weight=4.0, ema_step=None,
                           location_gradient=False, enforce_mean=True,
-                          prior_pseudocount=0.15, image_weight_power=0.20):
+                          prior_pseudocount=0.15, image_weight_power=0.20,
+                          ordinal_mix=0.0, prior_strength=1.0, batch_size=None):
     """Fit a shared prediction head using only train and validation data."""
+    if not 0.0 <= ordinal_mix <= 1.0:
+        raise ValueError("Ordinal mixing strength must be between zero and one")
     torch.manual_seed(seed)
     feature_dim, bins = train_x.shape[1], train_y.shape[1]
+    if batch_size is None:
+        batch_size = 128 if bins == 10 else 256
     device = train_x.device
+    mix_generator = torch.Generator(device=device).manual_seed(seed) if ordinal_mix else None
     prior = (train_y * train_counts[:, None]).sum(dim=0) / train_counts.sum()
     levels = torch.linspace(1.0, 10.0, bins, device=device)
     anchored = objective_name == "anchored"
+    standard = objective_name == "standard"
     if anchored:
         model = MeanConstrainedScoreField(
             feature_dim, bins, correction, dropout, direct_scale, enforce_mean=enforce_mean,
+            prior_strength=prior_strength,
         ).to(device)
     else:
         model = SharedScoreFieldHead(
@@ -316,14 +345,17 @@ def fit_shared_score_head(train_x, train_y, train_counts, val_x, val_y,
             input_noise=0.025 if incumbent_recipe else 0.02,
         ).to(device)
     model.set_training_statistics(train_x, prior)
+    if standard:
+        # The FaceScore MLP adds 1e-3 to each cell of the empirical prior.
+        model.prior_probs.copy_((prior + 1e-3) / (prior.sum() + bins * 1e-3))
     decay = [p for p in model.parameters() if p.ndim > 1]
     no_decay = [p for p in model.parameters() if p.ndim <= 1]
     optimizer = torch.optim.AdamW(
         [{"params": decay, "weight_decay": weight_decay}, {"params": no_decay, "weight_decay": 0.0}], lr=lr,
     )
-    legacy_face = None
-    if objective_name == "legacy" and bins == 10:
-        legacy_face = DistributionLoss(
+    rating_loss = None
+    if standard or (objective_name == "legacy" and bins == 10):
+        rating_loss = DistributionLoss(
             prior=prior, alpha=0.1, dm_weight=0.02, ce_weight=0.50, emd_weight=1.0,
             mean_weight=1.0, rank_weight=rank_weight, rank_temperature=0.30, rdrop_weight=0.02,
             tail_weight=0.05, tail_margin=0.02, target_smoothing=0.35, entropy_weight=0.02,
@@ -347,18 +379,23 @@ def fit_shared_score_head(train_x, train_y, train_counts, val_x, val_y,
     best_nll, nll_wait = float("inf"), 0
     learning_rate_floor = 1 / 6 if incumbent_recipe else 0.15
     improvement = 1e-5 if incumbent_recipe else 1e-6
+    schedule_epochs = 60 if standard else epochs
     for epoch in range(1, epochs + 1):
         warmup = min(1.0, 0.3 + 0.7 * epoch / 4.0) if incumbent_recipe else min(1.0, (epoch + 1) / 4.0)
-        progress = max(0.0, (epoch - 4) / max(1, epochs - 4))
+        progress = min(1.0, max(0.0, (epoch - 4) / max(1, schedule_epochs - 4)))
         learning_rate = lr * warmup * (learning_rate_floor
                                       + (1 - learning_rate_floor) * (1 + np.cos(np.pi * progress)) / 2)
         for group in optimizer.param_groups:
             group["lr"] = learning_rate
         model.train()
-        for batch in torch.randperm(len(train_y), device=device).split(128 if bins == 10 else 256):
+        for batch in torch.randperm(len(train_y), device=device).split(batch_size):
             optimizer.zero_grad(set_to_none=True)
             features, targets, counts = train_x[batch], train_y[batch], train_counts[batch]
             batch_teacher = teacher[batch] if teacher is not None else None
+            if ordinal_mix:
+                features, targets, counts, batch_teacher = mix_ordinal_batch(
+                    features, targets, counts, batch_teacher, unit_levels, ordinal_mix, mix_generator,
+                )
             if anchored:
                 logp, location = model(features, detach_location=not location_gradient)
                 loss = anchored_score_objective(
@@ -366,7 +403,7 @@ def fit_shared_score_head(train_x, train_y, train_counts, val_x, val_y,
                     location_weight, batch_teacher, teacher_weight,
                     prior_pseudocount, image_weight_power,
                 )
-            elif legacy_face is not None:
+            elif rating_loss is not None:
                 if incumbent_recipe:
                     logps, concentrations = model(features, return_pair=True)
                 else:
@@ -374,7 +411,7 @@ def fit_shared_score_head(train_x, train_y, train_counts, val_x, val_y,
                     other_logp, other_alpha = model(features)
                     logps = logp, other_logp
                     concentrations = alpha, other_alpha
-                loss = legacy_face(logps, targets, counts, concentrations)
+                loss = rating_loss(logps, targets, counts, concentrations)
             else:
                 logp, alpha = model(features)
                 if objective_name == "legacy":
@@ -385,7 +422,7 @@ def fit_shared_score_head(train_x, train_y, train_counts, val_x, val_y,
                         logp, alpha, targets, counts, prior, levels, mix, rank_weight, order_probability_mix,
                     )
             if not anchored and batch_teacher is not None:
-                distilled = logps[0] if legacy_face is not None else logp
+                distilled = logps[0] if rating_loss is not None else logp
                 loss = (1.0 - teacher_weight) * loss - teacher_weight * (batch_teacher * distilled).sum(dim=1).mean()
             loss.backward()
             nn.utils.clip_grad_norm_(parameters, 1.0, error_if_nonfinite=True)
@@ -405,7 +442,7 @@ def fit_shared_score_head(train_x, train_y, train_counts, val_x, val_y,
                 selected = copy.deepcopy(model.state_dict())
             for param, previous in zip(parameters, current):
                 param.copy_(previous)
-        if incumbent_recipe:
+        if incumbent_recipe and not standard:
             if result["nll"] < best_nll - 1e-5:
                 best_nll, nll_wait = result["nll"], 0
             else:
@@ -564,7 +601,8 @@ def cdl_features(dataset, paths):
     return tuple((part - mean) / scale for part in parts)
 
 
-def fit_original(method, features, labels, seed, epochs, swin_weights=None):
+def fit_original(method, features, labels, seed, epochs, swin_weights=None, *, calibration_indices=None,
+                 micro_batch=None):
     train_x, val_x, test_x = features
     train_y, val_y, test_y = labels
     n_bins = train_y.shape[1]
@@ -578,7 +616,10 @@ def fit_original(method, features, labels, seed, epochs, swin_weights=None):
         torch.backends.mha.set_fastpath_enabled(False)
         model = HARNNetwork(n_bins, weights=swin_weights).to(DEVICE)
         batch, lr = 16, 1e-5
-        optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
+        if micro_batch is not None:
+            model.backbone.set_grad_checkpointing(True)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4,
+                                      fused=DEVICE.type == "cuda")
         scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
     else:
         model = CDLLDNetwork(train_x.shape[1], n_bins).to(DEVICE)
@@ -590,6 +631,7 @@ def fit_original(method, features, labels, seed, epochs, swin_weights=None):
     channel_std = torch.tensor((0.229, 0.224, 0.225), device=DEVICE).view(1, 3, 1, 1)
 
     def predict(inputs):
+        inputs = inputs.to(DEVICE, non_blocking=True)
         if method != "CDL":
             if model.training and method == "Dual-LDL":
                 mirror = torch.rand(len(inputs), device=DEVICE) < 0.5
@@ -600,18 +642,23 @@ def fit_original(method, features, labels, seed, epochs, swin_weights=None):
 
     @torch.no_grad()
     def probabilities(inputs):
-        return torch.cat([model.probabilities(predict(x)) for x in inputs.split(batch)])
+        return torch.cat([model.probabilities(predict(x)) for x in inputs.split(micro_batch or batch)])
 
     best = float("inf")
     best_epoch = 0
     for epoch in range(1, epochs + 1):
         began = perf_counter()
         model.train()
-        for ids in torch.randperm(len(train_x), device=DEVICE).split(batch):
+        assignment = torch.randperm(len(train_x), device=DEVICE)
+        for ids in assignment.split(batch):
             optimizer.zero_grad(set_to_none=True)
-            loss = model.loss(predict(train_x[ids]), train_y[ids])
-            loss.backward()
-            if not torch.isfinite(loss).item():
+            micro_losses = []
+            for chunk in ids.split(micro_batch or batch):
+                x = train_x[chunk.to(train_x.device)]
+                loss = model.loss(predict(x), train_y[chunk]) * (len(chunk) / len(ids))
+                loss.backward()
+                micro_losses.append(loss.detach())
+            if not torch.stack(micro_losses).isfinite().all().item():
                 raise FloatingPointError(f"{method} training produced a nonfinite loss")
             optimizer.step()
         if scheduler is not None:
@@ -625,6 +672,9 @@ def fit_original(method, features, labels, seed, epochs, swin_weights=None):
         print(f"{method} seed={seed} epoch={epoch}/{epochs} val_emd={val_emd:.5f} seconds={perf_counter()-began:.1f}", flush=True)
     model.load_state_dict(best_state)
     prediction = probabilities(test_x)
+    if calibration_indices is not None:
+        indices = torch.as_tensor(calibration_indices, device=train_x.device, dtype=torch.long)
+        return best_epoch, (probabilities(train_x[indices]), probabilities(val_x), prediction)
     scores, _ = metrics(prediction, test_y)
     if method == "H-ARN":
         with torch.no_grad():
