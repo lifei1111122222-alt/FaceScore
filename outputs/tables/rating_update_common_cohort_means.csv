@@ -1,0 +1,151 @@
+table,dataset,method,revealed_votes,common_images,seeds,splits,rps,nll,emd,mae,remeasured_metrics,source,level
+1,FaceScore,Dual-LDL (2025),"1,2,5",171,5,1,0.03006,1.63210,0.14341,0.67976,,retained,aggregate_only
+1,SCUT-FBP5500,Dual-LDL (2025),"1,2,5",5500,5,5,0.01144,1.04669,0.08012,0.22941,,retained,aggregate_only
+1,MEBeauty,Dual-LDL (2025),"1,2,5",529,5,1,0.02104,2.10952,0.12056,0.75186,,retained,aggregate_only
+1,FaceScore,CDL-LD (2025),"1,2,5",171,5,1,0.03022,1.71110,0.14647,0.66904,,retained,aggregate_only
+1,SCUT-FBP5500,CDL-LD (2025),"1,2,5",5500,5,5,0.00996,1.03283,0.07392,0.21019,,retained,aggregate_only
+1,MEBeauty,CDL-LD (2025),"1,2,5",529,5,1,0.02149,2.24667,0.12264,0.71833,,retained,aggregate_only
+1,FaceScore,H-ARN (2026),"1,2,5",171,5,1,0.02775,1.63367,0.13951,0.64110,,retained,aggregate_only
+1,SCUT-FBP5500,H-ARN (2026),"1,2,5",5500,5,5,0.00998,1.03481,0.07377,0.21047,,retained,aggregate_only
+1,MEBeauty,H-ARN (2026),"1,2,5",529,5,1,0.02243,2.17108,0.12353,0.73913,,retained,aggregate_only
+1,FaceScore,Rank-Info-Net (2024),"1,2,5",171,5,1,0.02844,1.63657,0.14043,0.64421,,retained,aggregate_only
+1,SCUT-FBP5500,Rank-Info-Net (2024),"1,2,5",5500,5,5,0.00884,1.01788,0.06933,0.19661,,retained,aggregate_only
+1,MEBeauty,Rank-Info-Net (2024),"1,2,5",529,5,1,0.01907,2.12193,0.11481,0.67489,,retained,aggregate_only
+1,FaceScore,CLOC (2025),"1,2,5",171,5,1,0.03273,1.74110,0.15258,0.73026,,retained,aggregate_only
+1,SCUT-FBP5500,CLOC (2025),"1,2,5",5500,5,5,0.00972,1.03217,0.07283,0.20739,,retained,aggregate_only
+1,MEBeauty,CLOC (2025),"1,2,5",529,5,1,0.02077,2.14138,0.12079,0.73119,,retained,aggregate_only
+1,FaceScore,ConOrd (2026),"1,2,5",171,5,1,0.03030,1.70532,0.14671,0.69524,,retained,aggregate_only
+1,SCUT-FBP5500,ConOrd (2026),"1,2,5",5500,5,5,0.00930,1.02117,0.07141,0.20562,,retained,aggregate_only
+1,MEBeauty,ConOrd (2026),"1,2,5",529,5,1,0.01884,2.09517,0.11353,0.69099,,retained,aggregate_only
+1,FaceScore,EUPE (2026),"1,2,5",171,5,1,0.02742,1.59456,0.13706,0.63247,,retained,aggregate_only
+1,SCUT-FBP5500,EUPE (2026),"1,2,5",5500,5,5,0.00838,1.01426,0.06824,0.19334,,retained,aggregate_only
+1,MEBeauty,EUPE (2026),"1,2,5",529,5,1,0.01870,2.09922,0.11278,0.67345,,retained,aggregate_only
+1,FaceScore,TIPSv2 (2026),"1,2,5",171,5,1,0.03034,1.65374,0.14453,0.67530,,retained,aggregate_only
+1,SCUT-FBP5500,TIPSv2 (2026),"1,2,5",5500,5,5,0.00860,1.02104,0.06941,0.19195,,retained,aggregate_only
+1,MEBeauty,TIPSv2 (2026),"1,2,5",529,5,1,0.01967,2.12677,0.11707,0.69359,,retained,aggregate_only
+1,FaceScore,Qwen3.5 (2026),"1,2,5",171,5,1,0.02676,1.63804,0.13693,0.61231,,retained,aggregate_only
+1,SCUT-FBP5500,Qwen3.5 (2026),"1,2,5",5500,5,5,0.00718,1.01018,0.06414,0.17346,,retained,aggregate_only
+1,MEBeauty,Qwen3.5 (2026),"1,2,5",529,5,1,0.01885,2.10610,0.11384,0.67884,,retained,aggregate_only
+1,FaceScore,MobileCLIP2 (2025),"1,2,5",171,5,1,0.02923,1.66704,0.14286,0.65527,,retained,aggregate_only
+1,SCUT-FBP5500,MobileCLIP2 (2025),"1,2,5",5500,5,5,0.00975,1.03452,0.07427,0.20577,,retained,aggregate_only
+1,MEBeauty,MobileCLIP2 (2025),"1,2,5",529,5,1,0.02054,2.17529,0.12115,0.70351,,retained,aggregate_only
+1,FaceScore,PE-Core (2025),"1,2,5",171,5,1,0.02792,1.61380,0.13860,0.63868,,retained,aggregate_only
+1,SCUT-FBP5500,PE-Core (2025),"1,2,5",5500,5,5,0.00904,1.02481,0.07141,0.19899,,retained,aggregate_only
+1,MEBeauty,PE-Core (2025),"1,2,5",529,5,1,0.01879,2.09728,0.11367,0.68024,,retained,aggregate_only
+1,FaceScore,iFormer (2025),"1,2,5",171,5,1,0.02876,1.64228,0.14234,0.65191,,retained,aggregate_only
+1,SCUT-FBP5500,iFormer (2025),"1,2,5",5500,5,5,0.01141,1.04588,0.07987,0.22877,,retained,aggregate_only
+1,MEBeauty,iFormer (2025),"1,2,5",529,5,1,0.02087,2.11773,0.12051,0.74485,,retained,aggregate_only
+1,FaceScore,NIMA,"1,2,5",171,5,1,0.02861,1.68986,0.14116,0.63345,,retained,aggregate_only
+1,SCUT-FBP5500,NIMA,"1,2,5",5500,5,5,0.00897,1.02746,0.07070,0.19467,,retained,aggregate_only
+1,MEBeauty,NIMA,"1,2,5",529,5,1,0.02031,2.30069,0.12061,0.67851,,retained,aggregate_only
+1,FaceScore,LDL,"1,2,5",171,5,1,0.02808,1.65914,0.14039,0.62264,,retained,aggregate_only
+1,SCUT-FBP5500,LDL,"1,2,5",5500,5,5,0.00915,1.02532,0.07114,0.19895,,retained,aggregate_only
+1,MEBeauty,LDL,"1,2,5",529,5,1,0.01954,2.14068,0.11671,0.69374,,retained,aggregate_only
+1,FaceScore,CORAL,"1,2,5",171,5,1,0.02773,1.61205,0.13916,0.63252,,retained,aggregate_only
+1,SCUT-FBP5500,CORAL,"1,2,5",5500,5,5,0.00917,1.01900,0.07138,0.20325,,retained,aggregate_only
+1,MEBeauty,CORAL,"1,2,5",529,5,1,0.01993,2.11704,0.11678,0.70957,,retained,aggregate_only
+1,FaceScore,OLDL,"1,2,5",171,5,1,0.02896,1.68279,0.14295,0.63124,,retained,aggregate_only
+1,SCUT-FBP5500,OLDL,"1,2,5",5500,5,5,0.00915,1.02785,0.07143,0.19809,,retained,aggregate_only
+1,MEBeauty,OLDL,"1,2,5",529,5,1,0.01973,2.13545,0.11733,0.70003,,retained,aggregate_only
+1,FaceScore,Observed ratings,"1,2,5",171,5,1,0.04750,9.04921,0.18314,0.70977,,retained,aggregate_only
+1,SCUT-FBP5500,Observed ratings,"1,2,5",5500,5,5,0.04683,6.44642,0.16464,0.37734,,retained,aggregate_only
+1,MEBeauty,Observed ratings,"1,2,5",529,5,1,0.07600,12.70250,0.23669,1.18171,,retained,aggregate_only
+1,FaceScore,Pooled prior + votes,"1,2,5",171,5,1,0.03445,1.89113,0.16039,0.76008,,retained,aggregate_only
+1,SCUT-FBP5500,Pooled prior + votes,"1,2,5",5500,5,5,0.02231,1.23491,0.11630,0.31711,,retained,aggregate_only
+1,MEBeauty,Pooled prior + votes,"1,2,5",529,5,1,0.02772,2.23022,0.14013,0.90318,,retained,aggregate_only
+1,FaceScore,Image-only ridge,"1,2,5",171,5,1,0.05902,2.10292,0.20961,1.02269,,retained,aggregate_only
+1,SCUT-FBP5500,Image-only ridge,"1,2,5",5500,5,5,0.01175,1.05201,0.08221,0.23235,,retained,aggregate_only
+1,MEBeauty,Image-only ridge,"1,2,5",529,5,1,0.02034,2.10788,0.11659,0.72722,,retained,aggregate_only
+1,FaceScore,Empirical Bayes,"1,2,5",171,5,1,0.03163,1.93828,0.15261,0.65571,,retained,aggregate_only
+1,SCUT-FBP5500,Empirical Bayes,"1,2,5",5500,5,5,0.00932,1.03623,0.07400,0.19965,,retained,aggregate_only
+1,MEBeauty,Empirical Bayes,"1,2,5",529,5,1,0.01830,2.11459,0.11197,0.66649,,retained,aggregate_only
+1,FaceScore,Conditional MLP,"1,2,5",171,5,1,0.02930,1.67723,0.14293,0.68079,,retained,aggregate_only
+1,SCUT-FBP5500,Conditional MLP,"1,2,5",5500,5,5,0.00824,1.01199,0.06771,0.19280,,retained,aggregate_only
+1,MEBeauty,Conditional MLP,"1,2,5",529,5,1,0.01831,2.11247,0.11157,0.66812,,retained,aggregate_only
+1,FaceScore,Panel-size empirical Bayes,"1,2,5",171,5,1,0.03163,1.93828,0.15261,0.65571,,retained,aggregate_only
+1,SCUT-FBP5500,Panel-size empirical Bayes,"1,2,5",5500,5,5,0.00932,1.03623,0.07400,0.19965,,retained,aggregate_only
+1,MEBeauty,Panel-size empirical Bayes,"1,2,5",529,5,1,0.01839,2.11791,0.11222,0.66727,,retained,aggregate_only
+1,FaceScore,Panel-size conditional MLP,"1,2,5",171,5,1,0.03034,1.69740,0.14557,0.68781,,retained,aggregate_only
+1,SCUT-FBP5500,Panel-size conditional MLP,"1,2,5",5500,5,5,0.14293,8.48954,0.28902,0.84358,,retained,aggregate_only
+1,MEBeauty,Panel-size conditional MLP,"1,2,5",529,5,1,0.01922,2.13576,0.11630,0.69230,,retained,aggregate_only
+1,FaceScore,Projected count-corrected retrieval,"1,2,5",171,5,1,0.01912,1.40513,0.12449,0.58825,"RPS,NLL",author_remeasurement_and_retained_metrics,aggregate_only
+1,SCUT-FBP5500,Projected count-corrected retrieval,"1,2,5",5500,5,5,0.008157,1.00863,0.06328,0.16986,"RPS,NLL,EMD,MAE",author_remeasurement,aggregate_only
+1,MEBeauty,Projected count-corrected retrieval,"1,2,5",529,5,1,0.01701,2.07448,0.11050,0.66863,"RPS,NLL",author_remeasurement_and_retained_metrics,aggregate_only
+5,FaceScore,Full method,"1,2,5",171,5,1,0.01912,1.40513,,,"RPS,NLL",author_remeasurement,aggregate_only
+5,MEBeauty,Full method,"1,2,5",529,5,1,0.01701,2.07448,,,"RPS,NLL",author_remeasurement,aggregate_only
+5,SCUT-FBP5500,Full method,"1,2,5",5500,5,5,0.008157,1.00863,,,"RPS,NLL",author_remeasurement,aggregate_only
+5,FaceScore,Fixed reranking,"1,2,5",171,5,1,0.02283,1.46762,,,,retained,aggregate_only
+5,MEBeauty,Fixed reranking,"1,2,5",529,5,1,0.01811,2.08578,,,,retained,aggregate_only
+5,SCUT-FBP5500,Fixed reranking,"1,2,5",5500,5,5,0.008197,1.00956,,,,retained,aggregate_only
+5,FaceScore,Without CDF projection,"1,2,5",171,5,1,0.02348,1.48220,,,,retained,aggregate_only
+5,MEBeauty,Without CDF projection,"1,2,5",529,5,1,0.01809,2.08337,,,,retained,aggregate_only
+5,SCUT-FBP5500,Without CDF projection,"1,2,5",5500,5,5,0.008178,1.00896,,,,retained,aggregate_only
+5,FaceScore,Without count correction,"1,2,5",171,5,1,0.02437,1.51423,,,,retained,aggregate_only
+5,MEBeauty,Without count correction,"1,2,5",529,5,1,0.01794,2.08981,,,,retained,aggregate_only
+5,SCUT-FBP5500,Without count correction,"1,2,5",5500,5,5,0.008169,1.00901,,,,retained,aggregate_only
+5,FaceScore,Static fusion,"1,2,5",171,5,1,0.02257,1.46635,,,,retained,aggregate_only
+5,MEBeauty,Static fusion,"1,2,5",529,5,1,0.01809,2.08903,,,,retained,aggregate_only
+5,SCUT-FBP5500,Static fusion,"1,2,5",5500,5,5,0.008166,1.00887,,,,retained,aggregate_only
+5,FaceScore,Retrieval only,"1,2,5",171,5,1,0.02066,1.42728,,,,retained,aggregate_only
+5,MEBeauty,Retrieval only,"1,2,5",529,5,1,0.01938,2.10249,,,,retained,aggregate_only
+5,SCUT-FBP5500,Retrieval only,"1,2,5",5500,5,5,0.009250,1.01823,,,,retained,aggregate_only
+5,FaceScore,Without rating likelihood,"1,2,5",171,5,1,0.02991,1.62352,,,,retained,aggregate_only
+5,MEBeauty,Without rating likelihood,"1,2,5",529,5,1,0.01837,2.08955,,,,retained,aggregate_only
+5,SCUT-FBP5500,Without rating likelihood,"1,2,5",5500,5,5,0.008236,1.01105,,,,retained,aggregate_only
+5,FaceScore,Estimated panel size,"1,2,5",171,5,1,0.02489,1.51038,,,,retained,aggregate_only
+5,MEBeauty,Estimated panel size,"1,2,5",529,5,1,0.01789,2.07918,,,,retained,aggregate_only
+5,SCUT-FBP5500,Estimated panel size,"1,2,5",5500,5,5,0.008162,1.00868,,,,retained,aggregate_only
+5,FaceScore,Pooled prior,"1,2,5",171,5,1,0.02260,1.45396,,,,retained,aggregate_only
+5,MEBeauty,Pooled prior,"1,2,5",529,5,1,0.02188,2.10372,,,,retained,aggregate_only
+5,SCUT-FBP5500,Pooled prior,"1,2,5",5500,5,5,0.012494,1.04993,,,,retained,aggregate_only
+5,FaceScore,Conditional MLP only,"1,2,5",171,5,1,0.02930,1.67723,,,,retained,aggregate_only
+5,MEBeauty,Conditional MLP only,"1,2,5",529,5,1,0.01831,2.11247,,,,retained,aggregate_only
+5,SCUT-FBP5500,Conditional MLP only,"1,2,5",5500,5,5,0.008245,1.01199,,,,retained,aggregate_only
+A.1,FaceScore,R=1 P=1 C=1 G=1,"1,2,5",171,5,1,0.01912,1.40513,,,"RPS,NLL",author_remeasurement,aggregate_only
+A.1,MEBeauty,R=1 P=1 C=1 G=1,"1,2,5",529,5,1,0.01701,2.07448,,,"RPS,NLL",author_remeasurement,aggregate_only
+A.1,SCUT-FBP5500,R=1 P=1 C=1 G=1,"1,2,5",5500,5,5,0.008157,1.00863,,,"RPS,NLL",author_remeasurement,aggregate_only
+A.1,FaceScore,R=1 P=1 C=1 G=0,"1,2,5",171,5,1,0.022572,1.466352,,,,retained,aggregate_only
+A.1,MEBeauty,R=1 P=1 C=1 G=0,"1,2,5",529,5,1,0.018088,2.089028,,,,retained,aggregate_only
+A.1,SCUT-FBP5500,R=1 P=1 C=1 G=0,"1,2,5",5500,5,5,0.008166,1.008873,,,,retained,aggregate_only
+A.1,FaceScore,R=1 P=1 C=0 G=1,"1,2,5",171,5,1,0.024370,1.514226,,,,retained,aggregate_only
+A.1,MEBeauty,R=1 P=1 C=0 G=1,"1,2,5",529,5,1,0.017944,2.089809,,,,retained,aggregate_only
+A.1,SCUT-FBP5500,R=1 P=1 C=0 G=1,"1,2,5",5500,5,5,0.008169,1.009006,,,,retained,aggregate_only
+A.1,FaceScore,R=1 P=1 C=0 G=0,"1,2,5",171,5,1,0.024091,1.510138,,,,retained,aggregate_only
+A.1,MEBeauty,R=1 P=1 C=0 G=0,"1,2,5",529,5,1,0.018007,2.093975,,,,retained,aggregate_only
+A.1,SCUT-FBP5500,R=1 P=1 C=0 G=0,"1,2,5",5500,5,5,0.008170,1.009166,,,,retained,aggregate_only
+A.1,FaceScore,R=1 P=0 C=1 G=1,"1,2,5",171,5,1,0.023485,1.482200,,,,retained,aggregate_only
+A.1,MEBeauty,R=1 P=0 C=1 G=1,"1,2,5",529,5,1,0.018088,2.083370,,,,retained,aggregate_only
+A.1,SCUT-FBP5500,R=1 P=0 C=1 G=1,"1,2,5",5500,5,5,0.008178,1.008963,,,,retained,aggregate_only
+A.1,FaceScore,R=1 P=0 C=1 G=0,"1,2,5",171,5,1,0.023576,1.490007,,,,retained,aggregate_only
+A.1,MEBeauty,R=1 P=0 C=1 G=0,"1,2,5",529,5,1,0.018121,2.090140,,,,retained,aggregate_only
+A.1,SCUT-FBP5500,R=1 P=0 C=1 G=0,"1,2,5",5500,5,5,0.008180,1.009212,,,,retained,aggregate_only
+A.1,FaceScore,R=1 P=0 C=0 G=1,"1,2,5",171,5,1,0.024527,1.520464,,,,retained,aggregate_only
+A.1,MEBeauty,R=1 P=0 C=0 G=1,"1,2,5",529,5,1,0.017983,2.090711,,,,retained,aggregate_only
+A.1,SCUT-FBP5500,R=1 P=0 C=0 G=1,"1,2,5",5500,5,5,0.008181,1.009209,,,,retained,aggregate_only
+A.1,FaceScore,R=1 P=0 C=0 G=0,"1,2,5",171,5,1,0.024682,1.525626,,,,retained,aggregate_only
+A.1,MEBeauty,R=1 P=0 C=0 G=0,"1,2,5",529,5,1,0.018042,2.095220,,,,retained,aggregate_only
+A.1,SCUT-FBP5500,R=1 P=0 C=0 G=0,"1,2,5",5500,5,5,0.008183,1.009418,,,,retained,aggregate_only
+A.1,FaceScore,R=0 P=1 C=1 G=1,"1,2,5",171,5,1,0.022831,1.467619,,,,retained,aggregate_only
+A.1,MEBeauty,R=0 P=1 C=1 G=1,"1,2,5",529,5,1,0.018111,2.085777,,,,retained,aggregate_only
+A.1,SCUT-FBP5500,R=0 P=1 C=1 G=1,"1,2,5",5500,5,5,0.008197,1.009559,,,,retained,aggregate_only
+A.1,FaceScore,R=0 P=1 C=1 G=0,"1,2,5",171,5,1,0.022526,1.466897,,,,retained,aggregate_only
+A.1,MEBeauty,R=0 P=1 C=1 G=0,"1,2,5",529,5,1,0.018128,2.091342,,,,retained,aggregate_only
+A.1,SCUT-FBP5500,R=0 P=1 C=1 G=0,"1,2,5",5500,5,5,0.008198,1.009669,,,,retained,aggregate_only
+A.1,FaceScore,R=0 P=1 C=0 G=1,"1,2,5",171,5,1,0.024975,1.530510,,,,retained,aggregate_only
+A.1,MEBeauty,R=0 P=1 C=0 G=1,"1,2,5",529,5,1,0.018023,2.092066,,,,retained,aggregate_only
+A.1,SCUT-FBP5500,R=0 P=1 C=0 G=1,"1,2,5",5500,5,5,0.008201,1.009794,,,,retained,aggregate_only
+A.1,FaceScore,R=0 P=1 C=0 G=0,"1,2,5",171,5,1,0.024935,1.532326,,,,retained,aggregate_only
+A.1,MEBeauty,R=0 P=1 C=0 G=0,"1,2,5",529,5,1,0.018064,2.095234,,,,retained,aggregate_only
+A.1,SCUT-FBP5500,R=0 P=1 C=0 G=0,"1,2,5",5500,5,5,0.008200,1.009882,,,,retained,aggregate_only
+A.1,FaceScore,R=0 P=0 C=1 G=1,"1,2,5",171,5,1,0.023616,1.487410,,,,retained,aggregate_only
+A.1,MEBeauty,R=0 P=0 C=1 G=1,"1,2,5",529,5,1,0.018167,2.087879,,,,retained,aggregate_only
+A.1,SCUT-FBP5500,R=0 P=0 C=1 G=1,"1,2,5",5500,5,5,0.008216,1.009998,,,,retained,aggregate_only
+A.1,FaceScore,R=0 P=0 C=1 G=0,"1,2,5",171,5,1,0.024327,1.508232,,,,retained,aggregate_only
+A.1,MEBeauty,R=0 P=0 C=1 G=0,"1,2,5",529,5,1,0.018176,2.093863,,,,retained,aggregate_only
+A.1,SCUT-FBP5500,R=0 P=0 C=1 G=0,"1,2,5",5500,5,5,0.008216,1.010232,,,,retained,aggregate_only
+A.1,FaceScore,R=0 P=0 C=0 G=1,"1,2,5",171,5,1,0.025425,1.543567,,,,retained,aggregate_only
+A.1,MEBeauty,R=0 P=0 C=0 G=1,"1,2,5",529,5,1,0.018085,2.093819,,,,retained,aggregate_only
+A.1,SCUT-FBP5500,R=0 P=0 C=0 G=1,"1,2,5",5500,5,5,0.008218,1.010149,,,,retained,aggregate_only
+A.1,FaceScore,R=0 P=0 C=0 G=0,"1,2,5",171,5,1,0.026058,1.560863,,,,retained,aggregate_only
+A.1,MEBeauty,R=0 P=0 C=0 G=0,"1,2,5",529,5,1,0.018131,2.098177,,,,retained,aggregate_only
+A.1,SCUT-FBP5500,R=0 P=0 C=0 G=0,"1,2,5",5500,5,5,0.008217,1.010300,,,,retained,aggregate_only

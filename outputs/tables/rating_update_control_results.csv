@@ -1,0 +1,435 @@
+table,dataset,condition,method,metric,value,ci95_lower,ci95_upper,unit
+2,FaceScore,common cohort,Dual-LDL,RPS,0.03040,,,score
+2,FaceScore,common cohort,Dual-LDL,NLL,1.68985,,,score
+2,FaceScore,common cohort,Dual-LDL,completed runs,3,,,runs
+2,FaceScore,common cohort,Dual-LDL,planned runs,3,,,runs
+2,MEBeauty,common cohort,Dual-LDL,RPS,0.02057,,,score
+2,MEBeauty,common cohort,Dual-LDL,NLL,2.14148,,,score
+2,MEBeauty,common cohort,Dual-LDL,completed runs,3,,,runs
+2,MEBeauty,common cohort,Dual-LDL,planned runs,3,,,runs
+2,SCUT-FBP5500,common cohort,Dual-LDL,RPS,0.00979,,,score
+2,SCUT-FBP5500,common cohort,Dual-LDL,NLL,1.03059,,,score
+2,SCUT-FBP5500,common cohort,Dual-LDL,completed runs,15,,,runs
+2,SCUT-FBP5500,common cohort,Dual-LDL,planned runs,15,,,runs
+2,FaceScore,common cohort,CDL-LD,RPS,0.03055,,,score
+2,FaceScore,common cohort,CDL-LD,NLL,1.72352,,,score
+2,FaceScore,common cohort,CDL-LD,completed runs,3,,,runs
+2,FaceScore,common cohort,CDL-LD,planned runs,3,,,runs
+2,MEBeauty,common cohort,CDL-LD,RPS,0.02157,,,score
+2,MEBeauty,common cohort,CDL-LD,NLL,2.24502,,,score
+2,MEBeauty,common cohort,CDL-LD,completed runs,3,,,runs
+2,MEBeauty,common cohort,CDL-LD,planned runs,3,,,runs
+2,SCUT-FBP5500,common cohort,CDL-LD,RPS,0.01020,,,score
+2,SCUT-FBP5500,common cohort,CDL-LD,NLL,1.03524,,,score
+2,SCUT-FBP5500,common cohort,CDL-LD,completed runs,15,,,runs
+2,SCUT-FBP5500,common cohort,CDL-LD,planned runs,15,,,runs
+2,FaceScore,common cohort,H-ARN,RPS,0.02991,,,score
+2,FaceScore,common cohort,H-ARN,NLL,1.68737,,,score
+2,FaceScore,common cohort,H-ARN,completed runs,3,,,runs
+2,FaceScore,common cohort,H-ARN,planned runs,3,,,runs
+2,MEBeauty,common cohort,H-ARN,RPS,0.02086,,,score
+2,MEBeauty,common cohort,H-ARN,NLL,2.13817,,,score
+2,MEBeauty,common cohort,H-ARN,completed runs,3,,,runs
+2,MEBeauty,common cohort,H-ARN,planned runs,3,,,runs
+2,SCUT-FBP5500,common cohort,H-ARN,RPS,0.00902,,,score
+2,SCUT-FBP5500,common cohort,H-ARN,NLL,1.02561,,,score
+2,SCUT-FBP5500,common cohort,H-ARN,completed runs,15,,,runs
+2,SCUT-FBP5500,common cohort,H-ARN,planned runs,15,,,runs
+3,SCUT-FBP5500,reveal=1,Qwen3.5 image prior,RPS,0.015662,,,score
+3,SCUT-FBP5500,reveal=2,Qwen3.5 image prior,RPS,0.015680,,,score
+3,SCUT-FBP5500,reveal=5,Qwen3.5 image prior,RPS,0.015758,,,score
+3,SCUT-FBP5500,common cohort,Qwen3.5 image prior,RPS,0.015700,,,score
+3,SCUT-FBP5500,common cohort,Qwen3.5 image prior,NLL,1.21342,,,score
+3,SCUT-FBP5500,reveal=1,Empirical Bayes,RPS,0.013483,,,score
+3,SCUT-FBP5500,reveal=2,Empirical Bayes,RPS,0.011844,,,score
+3,SCUT-FBP5500,reveal=5,Empirical Bayes,RPS,0.008921,,,score
+3,SCUT-FBP5500,common cohort,Empirical Bayes,RPS,0.011416,,,score
+3,SCUT-FBP5500,common cohort,Empirical Bayes,NLL,1.13194,,,score
+3,SCUT-FBP5500,reveal=1,Conditional MLP,RPS,0.007526,,,score
+3,SCUT-FBP5500,reveal=2,Conditional MLP,RPS,0.006937,,,score
+3,SCUT-FBP5500,reveal=5,Conditional MLP,RPS,0.005975,,,score
+3,SCUT-FBP5500,common cohort,Conditional MLP,RPS,0.006813,,,score
+3,SCUT-FBP5500,common cohort,Conditional MLP,NLL,0.99618,,,score
+3,SCUT-FBP5500,reveal=1,Empirical Bayes/MLP mixture,RPS,0.007556,,,score
+3,SCUT-FBP5500,reveal=2,Empirical Bayes/MLP mixture,RPS,0.006975,,,score
+3,SCUT-FBP5500,reveal=5,Empirical Bayes/MLP mixture,RPS,0.005954,,,score
+3,SCUT-FBP5500,common cohort,Empirical Bayes/MLP mixture,RPS,0.006828,,,score
+3,SCUT-FBP5500,common cohort,Empirical Bayes/MLP mixture,NLL,0.99985,,,score
+3,SCUT-FBP5500,reveal=1,Proposed (retrieval + fusion),RPS,0.007284,,,score
+3,SCUT-FBP5500,reveal=2,Proposed (retrieval + fusion),RPS,0.006701,,,score
+3,SCUT-FBP5500,reveal=5,Proposed (retrieval + fusion),RPS,0.005705,,,score
+3,SCUT-FBP5500,common cohort,Proposed (retrieval + fusion),RPS,0.006564,,,score
+3,SCUT-FBP5500,common cohort,Proposed (retrieval + fusion),NLL,0.99296,,,score
+4,FaceScore,reveal=1,Prior-only MLP,RPS,0.050228,,,score
+4,FaceScore,reveal=1,Prior-only MLP,NLL,1.62845,,,score
+4,FaceScore,reveal=2,Prior-only MLP,RPS,0.045137,,,score
+4,FaceScore,reveal=2,Prior-only MLP,NLL,1.59797,,,score
+4,FaceScore,reveal=5,Prior-only MLP,RPS,0.032293,,,score
+4,FaceScore,reveal=5,Prior-only MLP,NLL,1.56353,,,score
+4,FaceScore,common cohort,Prior-only MLP,RPS,0.029035,,,score
+4,FaceScore,common cohort,Prior-only MLP,NLL,1.66670,,,score
+4,FaceScore,reveal=1,Prior + size MLP,RPS,0.053182,,,score
+4,FaceScore,reveal=1,Prior + size MLP,NLL,1.67785,,,score
+4,FaceScore,reveal=2,Prior + size MLP,RPS,0.046861,,,score
+4,FaceScore,reveal=2,Prior + size MLP,NLL,1.63334,,,score
+4,FaceScore,reveal=5,Prior + size MLP,RPS,0.033704,,,score
+4,FaceScore,reveal=5,Prior + size MLP,NLL,1.59319,,,score
+4,FaceScore,common cohort,Prior + size MLP,RPS,0.030341,,,score
+4,FaceScore,common cohort,Prior + size MLP,NLL,1.69705,,,score
+4,FaceScore,reveal=1,Visual + size MLP,RPS,0.053887,,,score
+4,FaceScore,reveal=1,Visual + size MLP,NLL,1.76693,,,score
+4,FaceScore,reveal=2,Visual + size MLP,RPS,0.048253,,,score
+4,FaceScore,reveal=2,Visual + size MLP,NLL,1.71157,,,score
+4,FaceScore,reveal=5,Visual + size MLP,RPS,0.034431,,,score
+4,FaceScore,reveal=5,Visual + size MLP,NLL,1.64499,,,score
+4,FaceScore,common cohort,Visual + size MLP,RPS,0.030390,,,score
+4,FaceScore,common cohort,Visual + size MLP,NLL,1.74366,,,score
+4,FaceScore,reveal=1,Prior + retrieval,RPS,0.048182,,,score
+4,FaceScore,reveal=1,Prior + retrieval,NLL,1.54671,,,score
+4,FaceScore,reveal=2,Prior + retrieval,RPS,0.040720,,,score
+4,FaceScore,reveal=2,Prior + retrieval,NLL,1.43791,,,score
+4,FaceScore,reveal=5,Prior + retrieval,RPS,0.023762,,,score
+4,FaceScore,reveal=5,Prior + retrieval,NLL,1.28326,,,score
+4,FaceScore,common cohort,Prior + retrieval,RPS,0.023042,,,score
+4,FaceScore,common cohort,Prior + retrieval,NLL,1.46943,,,score
+4,FaceScore,reveal=1,Visual + retrieval,RPS,0.047876,,,score
+4,FaceScore,reveal=1,Visual + retrieval,NLL,1.55025,,,score
+4,FaceScore,reveal=2,Visual + retrieval,RPS,0.039905,,,score
+4,FaceScore,reveal=2,Visual + retrieval,NLL,1.42659,,,score
+4,FaceScore,reveal=5,Visual + retrieval,RPS,0.021624,,,score
+4,FaceScore,reveal=5,Visual + retrieval,NLL,1.24805,,,score
+4,FaceScore,common cohort,Visual + retrieval,RPS,0.021347,,,score
+4,FaceScore,common cohort,Visual + retrieval,NLL,1.44774,,,score
+4,FaceScore,reveal=1,Regularized visual,RPS,0.050247,,,score
+4,FaceScore,reveal=1,Regularized visual,NLL,1.63163,,,score
+4,FaceScore,reveal=2,Regularized visual,RPS,0.045128,,,score
+4,FaceScore,reveal=2,Regularized visual,NLL,1.59932,,,score
+4,FaceScore,reveal=5,Regularized visual,RPS,0.032343,,,score
+4,FaceScore,reveal=5,Regularized visual,NLL,1.56373,,,score
+4,FaceScore,common cohort,Regularized visual,RPS,0.028950,,,score
+4,FaceScore,common cohort,Regularized visual,NLL,1.66421,,,score
+4,FaceScore,reveal=1,Reg. + retrieval,RPS,0.048110,,,score
+4,FaceScore,reveal=1,Reg. + retrieval,NLL,1.54641,,,score
+4,FaceScore,reveal=2,Reg. + retrieval,RPS,0.040772,,,score
+4,FaceScore,reveal=2,Reg. + retrieval,NLL,1.44090,,,score
+4,FaceScore,reveal=5,Reg. + retrieval,RPS,0.023857,,,score
+4,FaceScore,reveal=5,Reg. + retrieval,NLL,1.28976,,,score
+4,FaceScore,common cohort,Reg. + retrieval,RPS,0.023101,,,score
+4,FaceScore,common cohort,Reg. + retrieval,NLL,1.47561,,,score
+4,SCUT-FBP5500,reveal=1,Prior-only MLP,RPS,0.007526,,,score
+4,SCUT-FBP5500,reveal=1,Prior-only MLP,NLL,1.00282,,,score
+4,SCUT-FBP5500,reveal=2,Prior-only MLP,RPS,0.006937,,,score
+4,SCUT-FBP5500,reveal=2,Prior-only MLP,NLL,0.99692,,,score
+4,SCUT-FBP5500,reveal=5,Prior-only MLP,RPS,0.005975,,,score
+4,SCUT-FBP5500,reveal=5,Prior-only MLP,NLL,0.98879,,,score
+4,SCUT-FBP5500,common cohort,Prior-only MLP,RPS,0.006813,,,score
+4,SCUT-FBP5500,common cohort,Prior-only MLP,NLL,0.99618,,,score
+4,SCUT-FBP5500,reveal=1,Prior + size MLP,RPS,0.007510,,,score
+4,SCUT-FBP5500,reveal=1,Prior + size MLP,NLL,1.00256,,,score
+4,SCUT-FBP5500,reveal=2,Prior + size MLP,RPS,0.006905,,,score
+4,SCUT-FBP5500,reveal=2,Prior + size MLP,NLL,0.99645,,,score
+4,SCUT-FBP5500,reveal=5,Prior + size MLP,RPS,0.005934,,,score
+4,SCUT-FBP5500,reveal=5,Prior + size MLP,NLL,0.98817,,,score
+4,SCUT-FBP5500,common cohort,Prior + size MLP,RPS,0.006783,,,score
+4,SCUT-FBP5500,common cohort,Prior + size MLP,NLL,0.99573,,,score
+4,SCUT-FBP5500,reveal=1,Visual + size MLP,RPS,0.009803,,,score
+4,SCUT-FBP5500,reveal=1,Visual + size MLP,NLL,1.04764,,,score
+4,SCUT-FBP5500,reveal=2,Visual + size MLP,RPS,0.009089,,,score
+4,SCUT-FBP5500,reveal=2,Visual + size MLP,NLL,1.03919,,,score
+4,SCUT-FBP5500,reveal=5,Visual + size MLP,RPS,0.008261,,,score
+4,SCUT-FBP5500,reveal=5,Visual + size MLP,NLL,1.02939,,,score
+4,SCUT-FBP5500,common cohort,Visual + size MLP,RPS,0.009051,,,score
+4,SCUT-FBP5500,common cohort,Visual + size MLP,NLL,1.03874,,,score
+4,SCUT-FBP5500,reveal=1,Prior + retrieval,RPS,0.007284,,,score
+4,SCUT-FBP5500,reveal=1,Prior + retrieval,NLL,0.99948,,,score
+4,SCUT-FBP5500,reveal=2,Prior + retrieval,RPS,0.006701,,,score
+4,SCUT-FBP5500,reveal=2,Prior + retrieval,NLL,0.99393,,,score
+4,SCUT-FBP5500,reveal=5,Prior + retrieval,RPS,0.005705,,,score
+4,SCUT-FBP5500,reveal=5,Prior + retrieval,NLL,0.98546,,,score
+4,SCUT-FBP5500,common cohort,Prior + retrieval,RPS,0.006564,,,score
+4,SCUT-FBP5500,common cohort,Prior + retrieval,NLL,0.99296,,,score
+4,SCUT-FBP5500,reveal=1,Visual + retrieval,RPS,0.008034,,,score
+4,SCUT-FBP5500,reveal=1,Visual + retrieval,NLL,1.00845,,,score
+4,SCUT-FBP5500,reveal=2,Visual + retrieval,RPS,0.007461,,,score
+4,SCUT-FBP5500,reveal=2,Visual + retrieval,NLL,1.00352,,,score
+4,SCUT-FBP5500,reveal=5,Visual + retrieval,RPS,0.006263,,,score
+4,SCUT-FBP5500,reveal=5,Visual + retrieval,NLL,0.99405,,,score
+4,SCUT-FBP5500,common cohort,Visual + retrieval,RPS,0.007253,,,score
+4,SCUT-FBP5500,common cohort,Visual + retrieval,NLL,1.00201,,,score
+4,SCUT-FBP5500,reveal=1,Regularized visual,RPS,0.007365,,,score
+4,SCUT-FBP5500,reveal=1,Regularized visual,NLL,1.00158,,,score
+4,SCUT-FBP5500,reveal=2,Regularized visual,RPS,0.006774,,,score
+4,SCUT-FBP5500,reveal=2,Regularized visual,NLL,0.99591,,,score
+4,SCUT-FBP5500,reveal=5,Regularized visual,RPS,0.005908,,,score
+4,SCUT-FBP5500,reveal=5,Regularized visual,NLL,0.98911,,,score
+4,SCUT-FBP5500,common cohort,Regularized visual,RPS,0.006682,,,score
+4,SCUT-FBP5500,common cohort,Regularized visual,NLL,0.99553,,,score
+4,SCUT-FBP5500,reveal=1,Reg. + retrieval,RPS,0.007256,,,score
+4,SCUT-FBP5500,reveal=1,Reg. + retrieval,NLL,0.99972,,,score
+4,SCUT-FBP5500,reveal=2,Reg. + retrieval,RPS,0.006672,,,score
+4,SCUT-FBP5500,reveal=2,Reg. + retrieval,NLL,0.99425,,,score
+4,SCUT-FBP5500,reveal=5,Reg. + retrieval,RPS,0.005721,,,score
+4,SCUT-FBP5500,reveal=5,Reg. + retrieval,NLL,0.98643,,,score
+4,SCUT-FBP5500,common cohort,Reg. + retrieval,RPS,0.006550,,,score
+4,SCUT-FBP5500,common cohort,Reg. + retrieval,NLL,0.99347,,,score
+6,FaceScore,eligible at each count,Empirical Bayes,ECE,0.04207,,,score
+6,FaceScore,eligible at each count,Empirical Bayes,spread MAE,1.00720,,,score
+6,FaceScore,eligible at each count,Conditional MLP,ECE,0.03017,,,score
+6,FaceScore,eligible at each count,Conditional MLP,spread MAE,0.87734,,,score
+6,FaceScore,eligible at each count,Conditional MLP,aligned distance,0.09381,,,score
+6,FaceScore,eligible at each count,Proposed,ECE,0.03259,,,score
+6,FaceScore,eligible at each count,Proposed,spread MAE,0.86330,,,score
+6,FaceScore,eligible at each count,Proposed,aligned distance,0.08147,,,score
+6,MEBeauty,eligible at each count,Empirical Bayes,ECE,0.00847,,,score
+6,MEBeauty,eligible at each count,Empirical Bayes,spread MAE,0.42346,,,score
+6,MEBeauty,eligible at each count,Conditional MLP,ECE,0.01120,,,score
+6,MEBeauty,eligible at each count,Conditional MLP,spread MAE,0.39740,,,score
+6,MEBeauty,eligible at each count,Conditional MLP,aligned distance,0.06313,,,score
+6,MEBeauty,eligible at each count,Proposed,ECE,0.01167,,,score
+6,MEBeauty,eligible at each count,Proposed,spread MAE,0.39771,,,score
+6,MEBeauty,eligible at each count,Proposed,aligned distance,0.06112,,,score
+6,SCUT-FBP5500,eligible at each count,Empirical Bayes,ECE,0.01547,,,score
+6,SCUT-FBP5500,eligible at each count,Empirical Bayes,spread MAE,0.13058,,,score
+6,SCUT-FBP5500,eligible at each count,Conditional MLP,ECE,0.00908,,,score
+6,SCUT-FBP5500,eligible at each count,Conditional MLP,spread MAE,0.08401,,,score
+6,SCUT-FBP5500,eligible at each count,Conditional MLP,aligned distance,0.02570,,,score
+6,SCUT-FBP5500,eligible at each count,Proposed,ECE,0.01041,,,score
+6,SCUT-FBP5500,eligible at each count,Proposed,spread MAE,0.08394,,,score
+6,SCUT-FBP5500,eligible at each count,Proposed,aligned distance,0.02502,,,score
+7,SCUT-FBP5500,"uniform, training votes=1",CDL-LD,RPS,0.01329,,,score
+7,SCUT-FBP5500,"uniform, training votes=1",Conditional MLP,RPS,0.01456,,,score
+7,SCUT-FBP5500,"uniform, training votes=1",Proposed,RPS,0.01458,,,score
+7,SCUT-FBP5500,"separate historical library, training votes=1",CDL-LD,RPS,0.01180,,,score
+7,SCUT-FBP5500,"separate historical library, training votes=1",Conditional MLP,RPS,0.01180,,,score
+7,SCUT-FBP5500,"separate historical library, training votes=1",Proposed,RPS,0.01137,,,score
+7,SCUT-FBP5500,"uniform, training votes=2",CDL-LD,RPS,0.01260,,,score
+7,SCUT-FBP5500,"uniform, training votes=2",Conditional MLP,RPS,0.01299,,,score
+7,SCUT-FBP5500,"uniform, training votes=2",Proposed,RPS,0.01278,,,score
+7,SCUT-FBP5500,"separate historical library, training votes=2",CDL-LD,RPS,0.01172,,,score
+7,SCUT-FBP5500,"separate historical library, training votes=2",Conditional MLP,RPS,0.01137,,,score
+7,SCUT-FBP5500,"separate historical library, training votes=2",Proposed,RPS,0.01105,,,score
+7,SCUT-FBP5500,"uniform, training votes=3",CDL-LD,RPS,0.01226,,,score
+7,SCUT-FBP5500,"uniform, training votes=3",Conditional MLP,RPS,0.01212,,,score
+7,SCUT-FBP5500,"uniform, training votes=3",Proposed,RPS,0.01196,,,score
+7,SCUT-FBP5500,"separate historical library, training votes=3",CDL-LD,RPS,0.01157,,,score
+7,SCUT-FBP5500,"separate historical library, training votes=3",Conditional MLP,RPS,0.01124,,,score
+7,SCUT-FBP5500,"separate historical library, training votes=3",Proposed,RPS,0.01095,,,score
+7,SCUT-FBP5500,"uniform, training votes=5",CDL-LD,RPS,0.01184,,,score
+7,SCUT-FBP5500,"uniform, training votes=5",Conditional MLP,RPS,0.01153,,,score
+7,SCUT-FBP5500,"uniform, training votes=5",Proposed,RPS,0.01135,,,score
+7,SCUT-FBP5500,"separate historical library, training votes=5",CDL-LD,RPS,0.01144,,,score
+7,SCUT-FBP5500,"separate historical library, training votes=5",Conditional MLP,RPS,0.01110,,,score
+7,SCUT-FBP5500,"separate historical library, training votes=5",Proposed,RPS,0.01085,,,score
+7,SCUT-FBP5500,"uniform, training votes=10",CDL-LD,RPS,0.01143,,,score
+7,SCUT-FBP5500,"uniform, training votes=10",Conditional MLP,RPS,0.01109,,,score
+7,SCUT-FBP5500,"uniform, training votes=10",Proposed,RPS,0.01091,,,score
+7,SCUT-FBP5500,"separate historical library, training votes=10",CDL-LD,RPS,0.01133,,,score
+7,SCUT-FBP5500,"separate historical library, training votes=10",Conditional MLP,RPS,0.01098,,,score
+7,SCUT-FBP5500,"separate historical library, training votes=10",Proposed,RPS,0.01076,,,score
+7,SCUT-FBP5500,"uniform, training votes=30",CDL-LD,RPS,0.01109,,,score
+7,SCUT-FBP5500,"uniform, training votes=30",Conditional MLP,RPS,0.01086,,,score
+7,SCUT-FBP5500,"uniform, training votes=30",Proposed,RPS,0.01063,,,score
+8,SCUT-FBP5500,"uniform, partition=All three",Empirical Bayes,RPS,0.012708,,,score
+8,SCUT-FBP5500,"uniform, partition=All three",Empirical Bayes,NLL,1.06889,,,score
+8,SCUT-FBP5500,"concentrated, partition=All three",Empirical Bayes,RPS,0.013970,,,score
+8,SCUT-FBP5500,"concentrated, partition=All three",Empirical Bayes,NLL,1.09917,,,score
+8,SCUT-FBP5500,"uniform, partition=All three",Conditional MLP,RPS,0.012028,,,score
+8,SCUT-FBP5500,"uniform, partition=All three",Conditional MLP,NLL,1.04866,,,score
+8,SCUT-FBP5500,"concentrated, partition=All three",Conditional MLP,RPS,0.012840,,,score
+8,SCUT-FBP5500,"concentrated, partition=All three",Conditional MLP,NLL,1.06084,,,score
+8,SCUT-FBP5500,"uniform, partition=All three",Proposed,RPS,0.011825,,,score
+8,SCUT-FBP5500,"uniform, partition=All three",Proposed,NLL,1.04401,,,score
+8,SCUT-FBP5500,"concentrated, partition=All three",Proposed,RPS,0.012134,,,score
+8,SCUT-FBP5500,"concentrated, partition=All three",Proposed,NLL,1.03986,,,score
+8,SCUT-FBP5500,"uniform, partition=A",Empirical Bayes,RPS,0.013254,,,score
+8,SCUT-FBP5500,"uniform, partition=A",Empirical Bayes,NLL,1.10525,,,score
+8,SCUT-FBP5500,"concentrated, partition=A",Empirical Bayes,RPS,0.014488,,,score
+8,SCUT-FBP5500,"concentrated, partition=A",Empirical Bayes,NLL,1.14067,,,score
+8,SCUT-FBP5500,"uniform, partition=A",Conditional MLP,RPS,0.012636,,,score
+8,SCUT-FBP5500,"uniform, partition=A",Conditional MLP,NLL,1.08606,,,score
+8,SCUT-FBP5500,"concentrated, partition=A",Conditional MLP,RPS,0.013286,,,score
+8,SCUT-FBP5500,"concentrated, partition=A",Conditional MLP,NLL,1.09626,,,score
+8,SCUT-FBP5500,"uniform, partition=A",Proposed,RPS,0.012460,,,score
+8,SCUT-FBP5500,"uniform, partition=A",Proposed,NLL,1.08114,,,score
+8,SCUT-FBP5500,"concentrated, partition=A",Proposed,RPS,0.012592,,,score
+8,SCUT-FBP5500,"concentrated, partition=A",Proposed,NLL,1.07188,,,score
+8,SCUT-FBP5500,"uniform, partition=B",Empirical Bayes,RPS,0.012159,,,score
+8,SCUT-FBP5500,"uniform, partition=B",Empirical Bayes,NLL,1.03744,,,score
+8,SCUT-FBP5500,"concentrated, partition=B",Empirical Bayes,RPS,0.013517,,,score
+8,SCUT-FBP5500,"concentrated, partition=B",Empirical Bayes,NLL,1.06509,,,score
+8,SCUT-FBP5500,"uniform, partition=B",Conditional MLP,RPS,0.011483,,,score
+8,SCUT-FBP5500,"uniform, partition=B",Conditional MLP,NLL,1.01541,,,score
+8,SCUT-FBP5500,"concentrated, partition=B",Conditional MLP,RPS,0.012324,,,score
+8,SCUT-FBP5500,"concentrated, partition=B",Conditional MLP,NLL,1.02730,,,score
+8,SCUT-FBP5500,"uniform, partition=B",Proposed,RPS,0.011284,,,score
+8,SCUT-FBP5500,"uniform, partition=B",Proposed,NLL,1.01108,,,score
+8,SCUT-FBP5500,"concentrated, partition=B",Proposed,RPS,0.011618,,,score
+8,SCUT-FBP5500,"concentrated, partition=B",Proposed,NLL,1.01036,,,score
+8,SCUT-FBP5500,"uniform, partition=C",Empirical Bayes,RPS,0.012710,,,score
+8,SCUT-FBP5500,"uniform, partition=C",Empirical Bayes,NLL,1.06399,,,score
+8,SCUT-FBP5500,"concentrated, partition=C",Empirical Bayes,RPS,0.013906,,,score
+8,SCUT-FBP5500,"concentrated, partition=C",Empirical Bayes,NLL,1.09176,,,score
+8,SCUT-FBP5500,"uniform, partition=C",Conditional MLP,RPS,0.011964,,,score
+8,SCUT-FBP5500,"uniform, partition=C",Conditional MLP,NLL,1.04450,,,score
+8,SCUT-FBP5500,"concentrated, partition=C",Conditional MLP,RPS,0.012910,,,score
+8,SCUT-FBP5500,"concentrated, partition=C",Conditional MLP,NLL,1.05897,,,score
+8,SCUT-FBP5500,"uniform, partition=C",Proposed,RPS,0.011731,,,score
+8,SCUT-FBP5500,"uniform, partition=C",Proposed,NLL,1.03982,,,score
+8,SCUT-FBP5500,"concentrated, partition=C",Proposed,RPS,0.012193,,,score
+8,SCUT-FBP5500,"concentrated, partition=C",Proposed,NLL,1.03735,,,score
+9,MEBeauty,target images=0,Empirical Bayes,RPS,0.03641,,,score
+9,MEBeauty,target images=0,Empirical Bayes,NLL,2.86246,,,score
+9,MEBeauty,target images=0,Proposed,RPS,0.04022,,,score
+9,MEBeauty,target images=0,Proposed,NLL,2.54513,,,score
+9,MEBeauty,target images=0,Proposed minus empirical Bayes,RPS difference,,0.00174,0.00608,score
+9,MEBeauty,target images=16,Empirical Bayes,RPS,0.03572,,,score
+9,MEBeauty,target images=16,Empirical Bayes,NLL,2.73947,,,score
+9,MEBeauty,target images=16,Proposed,RPS,0.03463,,,score
+9,MEBeauty,target images=16,Proposed,NLL,2.35664,,,score
+9,MEBeauty,target images=16,Proposed minus empirical Bayes,RPS difference,,-0.00273,0.00051,score
+9,MEBeauty,target images=32,Empirical Bayes,RPS,0.03572,,,score
+9,MEBeauty,target images=32,Empirical Bayes,NLL,2.73947,,,score
+9,MEBeauty,target images=32,Proposed,RPS,0.03160,,,score
+9,MEBeauty,target images=32,Proposed,NLL,2.28252,,,score
+9,MEBeauty,target images=32,Proposed minus empirical Bayes,RPS difference,,-0.00547,-0.00276,score
+9,MEBeauty,target images=64,Empirical Bayes,RPS,0.03555,,,score
+9,MEBeauty,target images=64,Empirical Bayes,NLL,2.70872,,,score
+9,MEBeauty,target images=64,Proposed,RPS,0.02856,,,score
+9,MEBeauty,target images=64,Proposed,NLL,2.21559,,,score
+9,MEBeauty,target images=64,Proposed minus empirical Bayes,RPS difference,,-0.00823,-0.00570,score
+10,KonIQ-10k,original,Proposed,RPS,0.008000,,,score
+10,KonIQ-10k,original,Proposed,NLL,0.93983,,,score
+10,KonIQ-10k,panel=20,Proposed,RPS,0.011392,,,score
+10,KonIQ-10k,panel=20,Proposed,NLL,0.93773,,,score
+10,KonIQ-10k,original,Conditional MLP,RPS,0.008054,,,score
+10,KonIQ-10k,original,Conditional MLP,NLL,0.94147,,,score
+10,KonIQ-10k,panel=20,Conditional MLP,RPS,0.011476,,,score
+10,KonIQ-10k,panel=20,Conditional MLP,NLL,0.94004,,,score
+10,KonIQ-10k,original,Empirical Bayes,RPS,0.009301,,,score
+10,KonIQ-10k,original,Empirical Bayes,NLL,0.97030,,,score
+10,KonIQ-10k,panel=20,Empirical Bayes,RPS,0.012724,,,score
+10,KonIQ-10k,panel=20,Empirical Bayes,NLL,0.96912,,,score
+10,KonIQ-10k,original,Without count correction,RPS,0.008005,,,score
+10,KonIQ-10k,original,Without count correction,NLL,0.93990,,,score
+10,KonIQ-10k,panel=20,Without count correction,RPS,0.011424,,,score
+10,KonIQ-10k,panel=20,Without count correction,NLL,0.93850,,,score
+11,SCUT-FBP5500,panel=10,Proposed,RPS,0.018278,,,score
+11,SCUT-FBP5500,panel=10,Proposed,NLL,1.00743,,,score
+11,SCUT-FBP5500,panel=20,Proposed,RPS,0.011346,,,score
+11,SCUT-FBP5500,panel=20,Proposed,NLL,1.00875,,,score
+11,SCUT-FBP5500,panel=40,Proposed,RPS,0.008771,,,score
+11,SCUT-FBP5500,panel=40,Proposed,NLL,1.00804,,,score
+11,SCUT-FBP5500,original,Proposed,RPS,0.008031,,,score
+11,SCUT-FBP5500,original,Proposed,NLL,1.00787,,,score
+11,SCUT-FBP5500,panel=10,Conditional MLP,RPS,0.018317,,,score
+11,SCUT-FBP5500,panel=10,Conditional MLP,NLL,1.01096,,,score
+11,SCUT-FBP5500,panel=20,Conditional MLP,RPS,0.011423,,,score
+11,SCUT-FBP5500,panel=20,Conditional MLP,NLL,1.01224,,,score
+11,SCUT-FBP5500,panel=40,Conditional MLP,RPS,0.008834,,,score
+11,SCUT-FBP5500,panel=40,Conditional MLP,NLL,1.01106,,,score
+11,SCUT-FBP5500,original,Conditional MLP,RPS,0.008090,,,score
+11,SCUT-FBP5500,original,Conditional MLP,NLL,1.01077,,,score
+11,SCUT-FBP5500,panel=10,MLP + size,RPS,0.018459,,,score
+11,SCUT-FBP5500,panel=10,MLP + size,NLL,1.01238,,,score
+11,SCUT-FBP5500,panel=20,MLP + size,RPS,0.011423,,,score
+11,SCUT-FBP5500,panel=20,MLP + size,NLL,1.01215,,,score
+11,SCUT-FBP5500,panel=40,MLP + size,RPS,0.008824,,,score
+11,SCUT-FBP5500,panel=40,MLP + size,NLL,1.01082,,,score
+11,SCUT-FBP5500,original,MLP + size,RPS,0.008156,,,score
+11,SCUT-FBP5500,original,MLP + size,NLL,1.01130,,,score
+11,SCUT-FBP5500,panel=10,EB by size,RPS,0.019446,,,score
+11,SCUT-FBP5500,panel=10,EB by size,NLL,1.03604,,,score
+11,SCUT-FBP5500,panel=20,EB by size,RPS,0.012552,,,score
+11,SCUT-FBP5500,panel=20,EB by size,NLL,1.03726,,,score
+11,SCUT-FBP5500,panel=40,EB by size,RPS,0.009986,,,score
+11,SCUT-FBP5500,panel=40,EB by size,NLL,1.03633,,,score
+11,SCUT-FBP5500,original,EB by size,RPS,0.009241,,,score
+11,SCUT-FBP5500,original,EB by size,NLL,1.03597,,,score
+11,KonIQ-10k,panel=10,Proposed,RPS,0.017312,,,score
+11,KonIQ-10k,panel=10,Proposed,NLL,0.93744,,,score
+11,KonIQ-10k,panel=20,Proposed,RPS,0.011368,,,score
+11,KonIQ-10k,panel=20,Proposed,NLL,0.93943,,,score
+11,KonIQ-10k,panel=40,Proposed,RPS,0.009129,,,score
+11,KonIQ-10k,panel=40,Proposed,NLL,0.93902,,,score
+11,KonIQ-10k,original,Proposed,RPS,0.007931,,,score
+11,KonIQ-10k,original,Proposed,NLL,0.93860,,,score
+11,KonIQ-10k,panel=10,Conditional MLP,RPS,0.017347,,,score
+11,KonIQ-10k,panel=10,Conditional MLP,NLL,0.93878,,,score
+11,KonIQ-10k,panel=20,Conditional MLP,RPS,0.011403,,,score
+11,KonIQ-10k,panel=20,Conditional MLP,NLL,0.94065,,,score
+11,KonIQ-10k,panel=40,Conditional MLP,RPS,0.009155,,,score
+11,KonIQ-10k,panel=40,Conditional MLP,NLL,0.94007,,,score
+11,KonIQ-10k,original,Conditional MLP,RPS,0.007953,,,score
+11,KonIQ-10k,original,Conditional MLP,NLL,0.93953,,,score
+11,KonIQ-10k,panel=10,MLP + size,RPS,0.017363,,,score
+11,KonIQ-10k,panel=10,MLP + size,NLL,0.93932,,,score
+11,KonIQ-10k,panel=20,MLP + size,RPS,0.011382,,,score
+11,KonIQ-10k,panel=20,MLP + size,NLL,0.94075,,,score
+11,KonIQ-10k,panel=40,MLP + size,RPS,0.009141,,,score
+11,KonIQ-10k,panel=40,MLP + size,NLL,0.94016,,,score
+11,KonIQ-10k,original,MLP + size,RPS,0.007993,,,score
+11,KonIQ-10k,original,MLP + size,NLL,0.94017,,,score
+11,KonIQ-10k,panel=10,EB by size,RPS,0.018757,,,score
+11,KonIQ-10k,panel=10,EB by size,NLL,0.97051,,,score
+11,KonIQ-10k,panel=20,EB by size,RPS,0.012764,,,score
+11,KonIQ-10k,panel=20,EB by size,NLL,0.97138,,,score
+11,KonIQ-10k,panel=40,EB by size,RPS,0.010530,,,score
+11,KonIQ-10k,panel=40,EB by size,NLL,0.97068,,,score
+11,KonIQ-10k,original,EB by size,RPS,0.009327,,,score
+11,KonIQ-10k,original,EB by size,NLL,0.97011,,,score
+11,KonIQ-10k,panel=10,IQDN + update,RPS,0.017978,,,score
+11,KonIQ-10k,panel=10,IQDN + update,NLL,0.94801,,,score
+11,KonIQ-10k,panel=20,IQDN + update,RPS,0.011921,,,score
+11,KonIQ-10k,panel=20,IQDN + update,NLL,0.94897,,,score
+11,KonIQ-10k,panel=40,IQDN + update,RPS,0.009670,,,score
+11,KonIQ-10k,panel=40,IQDN + update,NLL,0.94818,,,score
+11,KonIQ-10k,original,IQDN + update,RPS,0.008515,,,score
+11,KonIQ-10k,original,IQDN + update,NLL,0.94825,,,score
+11,KonIQ-10k,panel=10,IQDN (image only),RPS,0.021600,,,score
+11,KonIQ-10k,panel=10,IQDN (image only),NLL,0.98885,,,score
+11,KonIQ-10k,panel=20,IQDN (image only),RPS,0.015581,,,score
+11,KonIQ-10k,panel=20,IQDN (image only),NLL,0.99025,,,score
+11,KonIQ-10k,panel=40,IQDN (image only),RPS,0.013299,,,score
+11,KonIQ-10k,panel=40,IQDN (image only),NLL,0.98904,,,score
+11,KonIQ-10k,original,IQDN (image only),RPS,0.012148,,,score
+11,KonIQ-10k,original,IQDN (image only),NLL,0.98928,,,score
+12,SCUT-FBP5500,10 votes,No correction,RPS,0.019472,,,score
+12,SCUT-FBP5500,10 votes,Pool-first,RPS,0.020011,,,score
+12,SCUT-FBP5500,10 votes,Candidate-first,RPS,0.019778,,,score
+12,SCUT-FBP5500,10 votes,Candidate-first minus pool-first,RPS difference,-0.2335,-0.2620,-0.2049,0.001 score
+12,SCUT-FBP5500,10 votes,Shared posterior,clipped mass,14.0,,,percent
+12,SCUT-FBP5500,20 votes,No correction,RPS,0.012614,,,score
+12,SCUT-FBP5500,20 votes,Pool-first,RPS,0.012175,,,score
+12,SCUT-FBP5500,20 votes,Candidate-first,RPS,0.012176,,,score
+12,SCUT-FBP5500,20 votes,Candidate-first minus pool-first,RPS difference,0.0009,-0.0006,+0.0024,0.001 score
+12,SCUT-FBP5500,20 votes,Shared posterior,clipped mass,1.1,,,percent
+12,SCUT-FBP5500,40 votes,No correction,RPS,0.010042,,,score
+12,SCUT-FBP5500,40 votes,Pool-first,RPS,0.009749,,,score
+12,SCUT-FBP5500,40 votes,Candidate-first,RPS,0.009751,,,score
+12,SCUT-FBP5500,40 votes,Candidate-first minus pool-first,RPS difference,0.0026,+0.0022,+0.0030,0.001 score
+12,SCUT-FBP5500,40 votes,Shared posterior,clipped mass,0.4,,,percent
+12,SCUT-FBP5500,Original,No correction,RPS,0.009291,,,score
+12,SCUT-FBP5500,Original,Pool-first,RPS,0.009085,,,score
+12,SCUT-FBP5500,Original,Candidate-first,RPS,0.009087,,,score
+12,SCUT-FBP5500,Original,Candidate-first minus pool-first,RPS difference,0.0018,+0.0016,+0.0020,0.001 score
+12,SCUT-FBP5500,Original,Shared posterior,clipped mass,0.4,,,percent
+12,KonIQ-10k,10 votes,No correction,RPS,0.018425,,,score
+12,KonIQ-10k,10 votes,Pool-first,RPS,0.018667,,,score
+12,KonIQ-10k,10 votes,Candidate-first,RPS,0.018534,,,score
+12,KonIQ-10k,10 votes,Candidate-first minus pool-first,RPS difference,-0.1326,-0.1631,-0.1043,0.001 score
+12,KonIQ-10k,10 votes,Shared posterior,clipped mass,11.8,,,percent
+12,KonIQ-10k,20 votes,No correction,RPS,0.012425,,,score
+12,KonIQ-10k,20 votes,Pool-first,RPS,0.012037,,,score
+12,KonIQ-10k,20 votes,Candidate-first,RPS,0.012036,,,score
+12,KonIQ-10k,20 votes,Candidate-first minus pool-first,RPS difference,-0.0009,-0.0038,+0.0017,0.001 score
+12,KonIQ-10k,20 votes,Shared posterior,clipped mass,0.9,,,percent
+12,KonIQ-10k,40 votes,No correction,RPS,0.010213,,,score
+12,KonIQ-10k,40 votes,Pool-first,RPS,0.009957,,,score
+12,KonIQ-10k,40 votes,Candidate-first,RPS,0.009958,,,score
+12,KonIQ-10k,40 votes,Candidate-first minus pool-first,RPS difference,0.0018,+0.0009,+0.0025,0.001 score
+12,KonIQ-10k,40 votes,Shared posterior,clipped mass,0.4,,,percent
+12,KonIQ-10k,Original,No correction,RPS,0.009014,,,score
+12,KonIQ-10k,Original,Pool-first,RPS,0.008907,,,score
+12,KonIQ-10k,Original,Candidate-first,RPS,0.008908,,,score
+12,KonIQ-10k,Original,Candidate-first minus pool-first,RPS difference,0.0008,+0.0004,+0.0010,0.001 score
+12,KonIQ-10k,Original,Shared posterior,clipped mass,0.3,,,percent
